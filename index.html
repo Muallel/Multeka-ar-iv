@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mültekâ Ehli’l-Hadîs Arşivi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#" class="site-title" id="homeLink">
+        Mültekâ Ehli’l-Hadîs <span class="site-sub">Arşiv</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" data-view="search">Arama</a>
+        <a href="#" class="nav-link" data-view="bookmarks">Favoriler (<span class="bm-count">0</span>)</a>
+        <a href="#" class="nav-link" data-view="about">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Gömülü (Blogger iframe) mod için ince üst satır -->
+  <div class="embed-bar hidden" id="embedBar">
+    <div class="container embed-inner">
+      <div class="embed-nav">
+        <a href="#" class="nav-link active" data-view="search">Arama</a>
+        <a href="#" class="nav-link" data-view="bookmarks">Favoriler (<span class="bm-count">0</span>)</a>
+      </div>
+      <a href="#" id="fullScreenLink" target="_blank" rel="noopener" class="ext-link">Tam ekranda aç ↗</a>
+    </div>
+  </div>
+
+  <!-- ARAMA GÖRÜNÜMÜ -->
+  <main id="view-search" class="container main-view">
+    <form id="searchForm" class="search-form" autocomplete="off">
+      <div class="search-bar">
+        <input
+          type="text"
+          id="qInput"
+          placeholder="Türkçe veya Arapça ara… (örn: ibn hibban sikat, tedlis, en iyi baskı, الدارقطني)"
+          autofocus
+        />
+        <button type="submit" class="btn-search">Ara</button>
+      </div>
+
+      <div class="filters-row">
+        <select id="sectionSelect" aria-label="Bölüm">
+          <option value="all">Tüm bölümler</option>
+          <optgroup label="Hızlı Gruplar">
+            <option value="hadith">Hadis &amp; Tahriç</option>
+            <option value="yazma">Yazma &amp; Matbuat</option>
+            <option value="kitap">Kitap &amp; Araştırma</option>
+            <option value="tefsir">Kur’an ve Tefsir</option>
+            <option value="akaid">Akaid</option>
+            <option value="fikih">Fıkıh &amp; Usûl</option>
+          </optgroup>
+          <optgroup label="23 Bölüm" id="sectionsOptGroup"></optgroup>
+        </select>
+
+        <div class="author-wrap">
+          <input type="text" id="authorInput" placeholder="Yazar (TR / AR)" />
+          <div id="authorMenu" class="author-menu hidden"></div>
+        </div>
+
+        <select id="yearSelect" aria-label="Yıl">
+          <option value="">Tüm yıllar</option>
+          <option value="shamela">2001–2010 (Şâmile)</option>
+          <option value="post2010">2011 sonrası</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Sıralama">
+          <option value="replies">En çok mesaj</option>
+          <option value="date_asc">Tarih (eskiden yeniye)</option>
+          <option value="date_desc">Tarih (yeniden eskiye)</option>
+        </select>
+
+        <button type="button" id="clearAllBtn" class="link-btn hidden">Temizle</button>
+      </div>
+    </form>
+
+    <div class="status-line" id="statusLine">Arşiv hazırlanıyor…</div>
+
+    <div id="resultsList" class="results-list"></div>
+
+    <div id="pagination" class="pagination hidden"></div>
+  </main>
+
+  <!-- FAVORİLER GÖRÜNÜMÜ -->
+  <main id="view-bookmarks" class="container main-view hidden">
+    <h2 class="view-heading">Kaydedilen Başlıklar</h2>
+    <p class="muted-note">Favorileriniz ve notlarınız yalnızca kendi tarayıcınızda saklanır.</p>
+    <div id="bookmarksList" class="results-list"></div>
+  </main>
+
+  <!-- HAKKINDA GÖRÜNÜMÜ -->
+  <main id="view-about" class="container main-view hidden">
+    <h2 class="view-heading">Arşiv Hakkında</h2>
+    <div class="about-text">
+      <p>
+        Bu arama aracı, <strong>Erşîfü Mültekâ Ehli’l-Hadîs</strong> (ملتقى أهل الحديث) forumunun
+        <strong>23 bölüm, 169.154 konu başlığı ve 27.296 üye</strong> kataloğunu Türkçe ve Arapça olarak
+        doğrudan tarayıcı içinde anında taramayı sağlar.
+      </p>
+      <p>
+        <strong>Kapsam:</strong> Katalog araması başlık ve yazar düzeyinde çalışır; bir başlığa tıkladığınızda
+        ilgili konunun tam Arapça metni açılır, başlık içi arama yapılabilir, akademik künye kopyalanabilir ve
+        sağdan sola (RTL) Word (<code>.docx</code>) dosyası indirilebilir.
+      </p>
+      <p>
+        <strong>Şâmile Kesim Sınırı:</strong> Arşivin ana gövdesi el-Mektebetü’ş-Şâmile’nin Aralık 2010 sürümüne
+        dayanır; 2011 sonrası başlıklar Internet Archive üzerinden kurtarılabilen kısmı içerir.
+      </p>
+    </div>
+  </main>
+
+  <!-- OKUYUCU KATMANI -->
+  <div id="readerOverlay" class="reader-overlay hidden" role="dialog" aria-modal="true">
+    <div class="reader-page">
+      <div class="reader-top">
+        <button type="button" id="readerClose" class="link-btn">← Listeye dön</button>
+        <div class="reader-tools">
+          <button type="button" id="fontDec" class="tool-link" title="Küçült">A−</button>
+          <button type="button" id="fontInc" class="tool-link" title="Büyüt">A+</button>
+          <button type="button" id="copyCite" class="tool-link">Künye kopyala</button>
+          <button type="button" id="readerBm" class="tool-link">Favori</button>
+          <button type="button" id="readerDocx" class="tool-link strong">Word (.docx)</button>
+        </div>
+      </div>
+
+      <h1 id="readerTitle" class="reader-title" dir="rtl"></h1>
+      <div id="readerMeta" class="reader-meta"></div>
+
+      <div class="reader-find">
+        <input type="text" id="inThreadInput" placeholder="Başlık içinde ara (Türkçe veya Arapça)…" />
+        <span id="inThreadInfo" class="in-thread-info"></span>
+      </div>
+
+      <div id="readerNoteRow" class="reader-note hidden">
+        <input type="text" id="readerNoteInput" placeholder="Bu başlık için kısa not…" />
+        <button type="button" id="saveNoteBtn" class="btn-small">Kaydet</button>
+      </div>
+
+      <div id="readerPosts" class="reader-posts"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="tr_ar.js"></script>
+  <script src="docx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
